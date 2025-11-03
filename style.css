@@ -1,0 +1,268 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Tło z grafiką – pełna widoczność */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('plik1.jpg') center/contain no-repeat;
+  background-color: #000;
+  z-index: -2;
+  opacity: 0.9;
+}
+
+/* Nakładka dla kontrastu */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(10, 10, 10, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  margin: 20px;
+}
+
+/* Ekrany */
+.screen {
+  display: none;
+  animation: fadeIn 0.6s ease-in;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo */
+.logo h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #ffd700;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.logo p {
+  font-size: 0.9rem;
+  color: #b8860b;
+  font-weight: 300;
+  margin-top: 5px;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin: 20px 0;
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.info, .timer-info {
+  font-size: 1rem;
+  color: #ccc;
+  margin: 15px 0;
+  line-height: 1.5;
+}
+
+.timer-info strong {
+  color: #ffd700;
+  font-weight: 600;
+}
+
+/* Przyciski */
+button {
+  background: transparent;
+  border: 2px solid #ffd700;
+  color: #ffd700;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 25px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  background: #ffd700;
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+/* Quiz Header */
+.quiz-header {
+  margin-bottom: 25px;
+}
+
+.progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  color: #ccc;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.timer {
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffd700, #ffaa00);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Pytanie */
+#question {
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+  color: #fff;
+  line-height: 1.5;
+  font-weight: 500;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* Opcje odpowiedzi */
+#options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.option {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 18px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+}
+
+.option:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  border-color: #ffd700;
+}
+
+.option.selected {
+  font-weight: 700;
+  border-width: 2px;
+}
+
+/* Tylko podświetlenie – bez ikon i tekstu */
+.option.correct {
+  background: rgba(0, 200, 0, 0.3);
+  border: 2px solid #0f0;
+  color: #0f0;
+}
+
+.option.incorrect {
+  background: rgba(200, 0, 0, 0.3);
+  border: 2px solid #f00;
+  color: #ff6666;
+}
+
+/* Feedback – jako dopowiedzenie */
+.feedback {
+  margin: 25px 0 15px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  background: #fff;
+  color: #000;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.feedback::before {
+  content: '→';
+  margin-right: 8px;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Wynik */
+#result-score {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffd700;
+  margin: 20px 0;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+#result-message {
+  font-size: 1.15rem;
+  color: #ccc;
+  margin: 15px 0 30px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Responsywność */
+@media (max-width: 480px) {
+  .container { padding: 15px; margin: 10px; }
+  h2 { font-size: 1.5rem; }
+  #question { font-size: 1.15rem; padding: 12px; }
+  .option { padding: 15px; font-size: 1rem; }
+}

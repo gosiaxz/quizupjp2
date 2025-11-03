@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz 3D | UPJPII</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- EKRAN POWITALNY -->
+    <div id="welcome-screen" class="screen active">
+      <div class="logo">
+        <h1>UPJPII</h1>
+        <p>Uniwersytet Papieski Jana Pawła II w Krakowie</p>
+      </div>
+      <h2>QUIZ 3D: „Czy Twoja drukarka by Ci zaufała?”</h2>
+      <p class="info">Sprawdź swoją wiedzę z technologii przyrostowych.</p>
+      <p class="timer-info">Na każde pytanie masz <strong>30 sekund</strong>.</p>
+      <button id="start-btn">Zacznij Quiz</button>
+    </div>
+
+    <!-- EKRAN QUIZU -->
+    <div id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <div class="progress">
+          <span id="question-counter">Pytanie 1/20</span>
+          <div class="timer">
+            <span id="timer">30</span>s
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-container">
+        <h3 id="question"></h3>
+        <div id="options"></div>
+      </div>
+
+      <div id="feedback" class="feedback hidden"></div>
+      <button id="next-btn" class="hidden">Dalej</button>
+    </div>
+
+    <!-- EKRAN WYNIKU -->
+    <div id="result-screen" class="screen">
+      <h2>Wynik Quizu</h2>
+      <div id="result-score"></div>
+      <p id="result-message"></p>
+      <button id="restart-btn">Spróbuj ponownie</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
